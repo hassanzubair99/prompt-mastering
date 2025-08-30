@@ -14,8 +14,6 @@ import {
 } from "@/components/ui/dialog";
 import { PromptCard } from "./prompt-card";
 import { Shuffle } from "lucide-react";
-import { ThemeSwitcher } from "./theme-switcher";
-
 
 interface PromptDisplayProps {
   activeTab: TabValue;
@@ -99,7 +97,6 @@ export function PromptDisplay({
                 <Button onClick={handleShuffle} className="w-full sm:w-auto">
                     <Shuffle className="mr-2 h-4 w-4" /> Shuffle
                 </Button>
-                <ThemeSwitcher />
             </div>
         </div>
 

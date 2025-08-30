@@ -3,6 +3,8 @@ import { PromptDisplay } from '@/components/prompt-display';
 import PillNav, { type PillNavItem } from '@/components/pill-nav';
 import { useState } from 'react';
 import type { TabValue } from '@/components/prompt-display';
+import { ThemeSwitcher } from '@/components/theme-switcher';
+import { Input } from '@/components/ui/input';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TabValue>("business");
@@ -50,14 +52,14 @@ export default function Home() {
     "Develop a job board site where companies post jobs, candidates apply, and admins manage listings with filters by role and location.",
     "Create a Fiverr-like freelancing marketplace with service listings, profiles, reviews, and secure payment flow.",
     "Build a dating site with user profiles, swiping/match system, AI compatibility score, and private messaging.",
-    "Develop a Q&A site where users post questions, answer, upvote, comment, and follow topics.",
+    "Develop a Q\&A site where users post questions, answer, upvote, comment, and follow topics.",
     "Create an event booking website with event listings, RSVP system, payment for tickets, and calendar integration."
   ];
   const innovativePrompts = [
     "Build a recipe sharing site with categories, step-by-step instructions, ingredient images, and AI recipe suggestions.",
     "Create a travel planning site with trip itineraries, hotel booking integration, maps, and weather forecasts.",
     "Develop a real estate site with property listings, filters (price, location, size), map view, and agent contact forms.",
-    "Build a virtual interior design website where users can drag & drop furniture into rooms, save designs, and share images.",
+    "Build a virtual interior design website where users can drag \& drop furniture into rooms, save designs, and share images.",
     "Create a fashion e-commerce site where users can upload a photo and virtually try on clothes using AR.",
     "Develop a speed test site with download/upload latency tests, history logs, and responsive graphs.",
     "Build a charity donation website with cause categories, fundraising progress bars, secure payments, and volunteer sign-ups."
@@ -87,6 +89,12 @@ export default function Home() {
         />
       </header>
       <main className="flex-grow container mx-auto px-4 py-8 mt-24">
+        <div className="flex justify-between items-center mb-8">
+            <div className="relative w-full max-w-xs">
+                <Input type="search" placeholder="Search here..." className="pr-10" />
+            </div>
+            <ThemeSwitcher />
+        </div>
         <PromptDisplay
           activeTab={activeTab}
           businessPrompts={webPrompts}
