@@ -6,8 +6,8 @@
   :root {
     --background: 208 100% 97%; /* #F0F8FF */
     --foreground: 272 63% 20%; /* Darker purple for text */
-    --card: 0 0% 100%;
-    --card-foreground: 272 63% 20%;
+    --card: 272 63% 10%;
+    --card-foreground: 0 0% 98%;
     --popover: 0 0% 100%;
     --popover-foreground: 272 63% 20%;
     --primary: 272 63% 30%; /* #4C1E7A */
@@ -41,8 +41,8 @@
   .dark {
     --background: 272 63% 10%; /* Dark purple background */
     --foreground: 0 0% 98%;
-    --card: 272 63% 15%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 272 63% 10%;
     --popover: 272 63% 10%;
     --popover-foreground: 0 0% 98%;
     --primary: 217 100% 73%; /* Light blue */
@@ -71,6 +71,106 @@
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+  .theme-blue {
+    --background: 210 100% 95%;
+    --foreground: 210 100% 15%;
+    --card: 210 100% 10%;
+    --card-foreground: 210 100% 90%;
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 100% 85%;
+    --accent: 210 100% 60%;
+  }
+  .dark.theme-blue {
+    --background: 210 100% 10%;
+    --foreground: 210 100% 90%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 100% 10%;
+    --primary: 210 100% 60%;
+    --primary-foreground: 210 100% 10%;
+    --secondary: 210 100% 20%;
+    --accent: 210 100% 70%;
+  }
+  .theme-green {
+    --background: 140 100% 95%;
+    --foreground: 140 100% 15%;
+    --card: 140 100% 10%;
+    --card-foreground: 140 100% 90%;
+    --primary: 140 80% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 140 100% 85%;
+    --accent: 140 80% 50%;
+  }
+  .dark.theme-green {
+    --background: 140 100% 10%;
+    --foreground: 140 100% 90%;
+    --card: 0 0% 100%;
+    --card-foreground: 140 100% 10%;
+    --primary: 140 80% 50%;
+    --primary-foreground: 140 100% 10%;
+    --secondary: 140 100% 20%;
+    --accent: 140 80% 60%;
+  }
+  .theme-orange {
+    --background: 30 100% 95%;
+    --foreground: 30 100% 15%;
+    --card: 30 100% 10%;
+    --card-foreground: 30 100% 90%;
+    --primary: 30 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 100% 85%;
+    --accent: 30 100% 60%;
+  }
+  .dark.theme-orange {
+    --background: 30 100% 10%;
+    --foreground: 30 100% 90%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 100% 10%;
+    --primary: 30 100% 60%;
+    --primary-foreground: 30 100% 10%;
+    --secondary: 30 100% 20%;
+    --accent: 30 100% 70%;
+  }
+  .theme-rose {
+    --background: 350 100% 95%;
+    --foreground: 350 100% 15%;
+    --card: 350 100% 10%;
+    --card-foreground: 350 100% 90%;
+    --primary: 350 80% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 350 100% 85%;
+    --accent: 350 80% 60%;
+  }
+  .dark.theme-rose {
+    --background: 350 100% 10%;
+    --foreground: 350 100% 90%;
+    --card: 0 0% 100%;
+    --card-foreground: 350 100% 10%;
+    --primary: 350 80% 60%;
+    --primary-foreground: 350 100% 10%;
+    --secondary: 350 100% 20%;
+    --accent: 350 80% 70%;
+  }
+  .theme-violet {
+    --background: 260 100% 95%;
+    --foreground: 260 100% 15%;
+    --card: 260 100% 10%;
+    --card-foreground: 260 100% 90%;
+    --primary: 260 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 260 100% 85%;
+    --accent: 260 80% 65%;
+  }
+  .dark.theme-violet {
+    --background: 260 100% 10%;
+    --foreground: 260 100% 90%;
+    --card: 0 0% 100%;
+    --card-foreground: 260 100% 10%;
+    --primary: 260 80% 65%;
+    --primary-foreground: 260 100% 10%;
+    --secondary: 260 100% 20%;
+    --accent: 260 80% 75%;
   }
 }
 

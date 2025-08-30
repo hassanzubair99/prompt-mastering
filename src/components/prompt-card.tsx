@@ -23,7 +23,7 @@ export function PromptCard({ prompt, onCopy }: PromptCardProps) {
   };
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl bg-card">
+    <Card className="flex flex-col h-full overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl bg-card text-card-foreground">
       <CardContent className="p-6 flex-grow flex flex-col justify-between">
         <p className="text-card-foreground/90 mb-6 flex-grow">{prompt}</p>
         <Button
