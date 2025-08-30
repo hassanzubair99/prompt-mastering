@@ -42,11 +42,26 @@ export function PromptDisplay({
 }: PromptDisplayProps) {
   const [randomPrompt, setRandomPrompt] = useState<string | null>(null);
   const [isRandomDialogOpen, setRandomDialogOpen] = useState(false);
-  const [currentPrompts, setCurrentPrompts] = useState(businessPrompts);
+  
+  const [shuffledBusiness, setShuffledBusiness] = useState(businessPrompts);
+  const [shuffledImage, setShuffledImage] = useState(imagePrompts);
+  const [shuffledECommerce, setShuffledECommerce] = useState(ecommercePrompts);
+  const [shuffledEducation, setShuffledEducation] = useState(educationPrompts);
+  const [shuffledHealth, setShuffledHealth] = useState(healthPrompts);
+  const [shuffledEntertainment, setShuffledEntertainment] = useState(entertainmentPrompts);
+  const [shuffledSocial, setShuffledSocial] = useState(socialPrompts);
+  const [shuffledInnovative, setShuffledInnovative] = useState(innovativePrompts);
 
   useEffect(() => {
-    setCurrentPrompts(promptsForTab(activeTab));
-  }, [activeTab, businessPrompts, imagePrompts, ecommercePrompts, educationPrompts, healthPrompts, entertainmentPrompts, socialPrompts, innovativePrompts]);
+    setShuffledBusiness(businessPrompts);
+    setShuffledImage(imagePrompts);
+    setShuffledECommerce(ecommercePrompts);
+    setShuffledEducation(educationPrompts);
+    setShuffledHealth(healthPrompts);
+    setShuffledEntertainment(entertainmentPrompts);
+    setShuffledSocial(socialPrompts);
+    setShuffledInnovative(innovativePrompts);
+  }, [businessPrompts, imagePrompts, ecommercePrompts, educationPrompts, healthPrompts, entertainmentPrompts, socialPrompts, innovativePrompts]);
 
   const handleRandomPrompt = () => {
     const prompts = promptsForTab(activeTab);
@@ -58,19 +73,28 @@ export function PromptDisplay({
   };
 
   const handleShuffle = () => {
-    setCurrentPrompts(prev => [...prev].sort(() => 0.5 - Math.random()));
+    switch(activeTab) {
+      case 'business': setShuffledBusiness(prev => [...prev].sort(() => 0.5 - Math.random())); break;
+      case 'image': setShuffledImage(prev => [...prev].sort(() => 0.5 - Math.random())); break;
+      case 'ecommerce': setShuffledECommerce(prev => [...prev].sort(() => 0.5 - Math.random())); break;
+      case 'education': setShuffledEducation(prev => [...prev].sort(() => 0.5 - Math.random())); break;
+      case 'health': setShuffledHealth(prev => [...prev].sort(() => 0.5 - Math.random())); break;
+      case 'entertainment': setShuffledEntertainment(prev => [...prev].sort(() => 0.5 - Math.random())); break;
+      case 'social': setShuffledSocial(prev => [...prev].sort(() => 0.5 - Math.random())); break;
+      case 'innovative': setShuffledInnovative(prev => [...prev].sort(() => 0.5 - Math.random())); break;
+    }
   }
 
   const promptsForTab = (tab: TabValue): string[] => {
     switch(tab) {
-      case 'business': return businessPrompts;
-      case 'image': return imagePrompts;
-      case 'ecommerce': return ecommercePrompts;
-      case 'education': return educationPrompts;
-      case 'health': return healthPrompts;
-      case 'entertainment': return entertainmentPrompts;
-      case 'social': return socialPrompts;
-      case 'innovative': return innovativePrompts;
+      case 'business': return shuffledBusiness;
+      case 'image': return shuffledImage;
+      case 'ecommerce': return shuffledECommerce;
+      case 'education': return shuffledEducation;
+      case 'health': return shuffledHealth;
+      case 'entertainment': return shuffledEntertainment;
+      case 'social': return shuffledSocial;
+      case 'innovative': return shuffledInnovative;
       default: return [];
     }
   }
@@ -80,7 +104,7 @@ export function PromptDisplay({
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {prompts.map((prompt, index) => (
-          <PromptCard key={`${tab}-${index}`} prompt={prompt} onCopy={() => {}} />
+          <PromptCard key={`${tab}-${index}-${prompt}`} prompt={prompt} onCopy={() => {}} />
         ))}
       </div>
     );
