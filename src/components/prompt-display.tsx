@@ -15,24 +15,37 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { PromptCard } from "./prompt-card";
-import { Lightbulb, Image as ImageIcon, Shuffle } from "lucide-react";
+import { Lightbulb, Image as ImageIcon, Shuffle, ShoppingCart, Banknote } from "lucide-react";
 
 interface PromptDisplayProps {
-  webPrompts: string[];
+  businessPrompts: string[];
   imagePrompts: string[];
+  ecommercePrompts: string[];
 }
 
-type TabValue = "web" | "image";
+type TabValue = "business" | "image" | "ecommerce";
 
-export function PromptDisplay({ webPrompts, imagePrompts }: PromptDisplayProps) {
-  const [activeTab, setActiveTab] = useState<TabValue>("web");
+export function PromptDisplay({ businessPrompts, imagePrompts, ecommercePrompts }: PromptDisplayProps) {
+  const [activeTab, setActiveTab] = useState<TabValue>("business");
   const [randomPrompt, setRandomPrompt] = useState<string | null>(null);
   const [isRandomDialogOpen, setRandomDialogOpen] = useState(false);
-  const [currentPrompts, setCurrentPrompts] = useState(webPrompts);
+  const [currentPrompts, setCurrentPrompts] = useState(businessPrompts);
 
   useEffect(() => {
-    setCurrentPrompts(activeTab === "web" ? webPrompts : imagePrompts);
-  }, [activeTab, webPrompts, imagePrompts]);
+    switch(activeTab) {
+      case 'business':
+        setCurrentPrompts(businessPrompts);
+        break;
+      case 'image':
+        setCurrentPrompts(imagePrompts);
+        break;
+      case 'ecommerce':
+        setCurrentPrompts(ecommercePrompts);
+        break;
+      default:
+        setCurrentPrompts(businessPrompts);
+    }
+  }, [activeTab, businessPrompts, imagePrompts, ecommercePrompts]);
 
   const handleRandomPrompt = () => {
     if (currentPrompts.length > 0) {
@@ -46,16 +59,27 @@ export function PromptDisplay({ webPrompts, imagePrompts }: PromptDisplayProps) 
     setCurrentPrompts(prev => [...prev].sort(() => 0.5 - Math.random()));
   }
 
+  const promptsForTab = (tab: TabValue) => {
+    switch(tab) {
+      case 'business': return businessPrompts;
+      case 'image': return imagePrompts;
+      case 'ecommerce': return ecommercePrompts;
+    }
+  }
+
   return (
     <>
       <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as TabValue)} className="w-full">
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8">
-            <TabsList className="grid w-full sm:w-auto grid-cols-2">
-            <TabsTrigger value="web">
-                <Lightbulb className="mr-2 h-4 w-4" /> Web Ideas
+            <TabsList className="grid w-full sm:w-auto grid-cols-3">
+            <TabsTrigger value="business">
+                <Lightbulb className="mr-2 h-4 w-4" /> Business & Startup
             </TabsTrigger>
             <TabsTrigger value="image">
                 <ImageIcon className="mr-2 h-4 w-4" /> Image Ideas
+            </TabsTrigger>
+            <TabsTrigger value="ecommerce">
+                <ShoppingCart className="mr-2 h-4 w-4" /> E-Commerce & Finance
             </TabsTrigger>
             </TabsList>
             <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -68,17 +92,24 @@ export function PromptDisplay({ webPrompts, imagePrompts }: PromptDisplayProps) 
             </div>
         </div>
 
-        <TabsContent value="web">
+        <TabsContent value="business">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {currentPrompts.map((prompt, index) => (
-              <PromptCard key={`web-${index}`} prompt={prompt} onCopy={() => {}} />
+            {promptsForTab('business').map((prompt, index) => (
+              <PromptCard key={`business-${index}`} prompt={prompt} onCopy={() => {}} />
             ))}
           </div>
         </TabsContent>
         <TabsContent value="image">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {currentPrompts.map((prompt, index) => (
+            {promptsForTab('image').map((prompt, index) => (
               <PromptCard key={`image-${index}`} prompt={prompt} onCopy={() => {}} />
+            ))}
+          </div>
+        </TabsContent>
+        <TabsContent value="ecommerce">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {promptsForTab('ecommerce').map((prompt, index) => (
+              <PromptCard key={`ecommerce-${index}`} prompt={prompt} onCopy={() => {}} />
             ))}
           </div>
         </TabsContent>

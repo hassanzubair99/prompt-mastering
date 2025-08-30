@@ -17,12 +17,24 @@ export default function Home() {
     "A steampunk-inspired airship flying through the clouds.",
     "A surreal portrait of a person made of flowers.",
   ];
+  const eCommerceAndFinancePrompts = [
+    "Build an Amazon-like e-commerce store with product listing, filtering, cart, checkout (Stripe/PayPal), and an admin panel for product uploads.",
+    "Create a subscription-based website where users can subscribe to monthly boxes, manage their plan, and track orders via a customer dashboard.",
+    "Build a crypto portfolio tracker with live API prices, portfolio analytics, and performance charts where users can add/remove coins.",
+    "Develop a crowdfunding platform where users can create campaigns, donate via Stripe, track progress bars, and share campaigns on social media.",
+    "Make an online auction site like eBay with product listings, live bidding, countdown timers, and user dashboards."
+  ];
+
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-grow container mx-auto px-4 py-8">
-        <PromptDisplay webPrompts={webPrompts} imagePrompts={imagePrompts} />
+        <PromptDisplay
+          businessPrompts={webPrompts}
+          imagePrompts={imagePrompts}
+          ecommercePrompts={eCommerceAndFinancePrompts}
+        />
       </main>
     </div>
   );
