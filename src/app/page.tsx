@@ -1,14 +1,23 @@
-import { generateWebIdeaPrompts } from '@/ai/flows/generate-web-idea-prompts';
-import { generateImageGenerationPrompts } from '@/ai/flows/generate-image-generation-prompts';
 import { PromptDisplay } from '@/components/prompt-display';
 import { Header } from '@/components/header';
 
-export default async function Home() {
-  const webPromptsData = await generateWebIdeaPrompts();
-  const imagePromptsData = await generateImageGenerationPrompts({});
-  
-  const webPrompts = webPromptsData.prompts || [];
-  const imagePrompts = imagePromptsData || [];
+export default function Home() {
+  const webPrompts = [
+    "Build a web app that helps users track their personal carbon footprint.",
+    "Create a platform for local artists to showcase and sell their work.",
+    "Design a language learning app that uses storytelling to teach vocabulary.",
+    "Develop a recipe suggestion app based on ingredients you already have.",
+    "A web app that generates personalized workout plans.",
+    "A platform for users to find and book local experiences.",
+  ];
+  const imagePrompts = [
+    "A futuristic city skyline at sunset.",
+    "A close-up of a fantastical creature's eye.",
+    "A tranquil forest scene with a hidden waterfall.",
+    "An abstract representation of sound waves.",
+    "A steampunk-inspired airship flying through the clouds.",
+    "A surreal portrait of a person made of flowers.",
+  ];
 
   return (
     <div className="min-h-screen flex flex-col">
