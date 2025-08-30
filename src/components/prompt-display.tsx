@@ -13,10 +13,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { PromptCard } from "./prompt-card";
-import { AnimatedTabs } from "./animated-tabs";
 import { Shuffle } from "lucide-react";
+import { ThemeSwitcher } from "./theme-switcher";
+
 
 interface PromptDisplayProps {
+  activeTab: TabValue;
   businessPrompts: string[];
   imagePrompts: string[];
   ecommercePrompts: string[];
@@ -30,6 +32,7 @@ interface PromptDisplayProps {
 export type TabValue = "business" | "image" | "ecommerce" | "education" | "health" | "entertainment" | "social" | "innovative";
 
 export function PromptDisplay({ 
+  activeTab,
   businessPrompts, 
   imagePrompts, 
   ecommercePrompts,
@@ -39,7 +42,6 @@ export function PromptDisplay({
   socialPrompts,
   innovativePrompts
 }: PromptDisplayProps) {
-  const [activeTab, setActiveTab] = useState<TabValue>("business");
   const [randomPrompt, setRandomPrompt] = useState<string | null>(null);
   const [isRandomDialogOpen, setRandomDialogOpen] = useState(false);
   const [currentPrompts, setCurrentPrompts] = useState(businessPrompts);
@@ -88,12 +90,8 @@ export function PromptDisplay({
 
   return (
     <>
-      <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as TabValue)} className="w-full">
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8">
-            <AnimatedTabs 
-              activeTab={activeTab}
-              setActiveTab={setActiveTab}
-            />
+      <Tabs value={activeTab} className="w-full">
+        <div className="flex flex-col sm:flex-row justify-end items-center gap-4 mb-8">
             <div className="flex items-center gap-2 w-full sm:w-auto">
                 <Button variant="outline" onClick={handleRandomPrompt} className="w-full sm:w-auto">
                     <Shuffle className="mr-2 h-4 w-4" /> Random
@@ -101,6 +99,7 @@ export function PromptDisplay({
                 <Button onClick={handleShuffle} className="w-full sm:w-auto">
                     <Shuffle className="mr-2 h-4 w-4" /> Shuffle
                 </Button>
+                <ThemeSwitcher />
             </div>
         </div>
 

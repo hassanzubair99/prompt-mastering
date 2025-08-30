@@ -1,7 +1,12 @@
+"use client";
 import { PromptDisplay } from '@/components/prompt-display';
-import { Header } from '@/components/header';
+import PillNav, { type PillNavItem } from '@/components/pill-nav';
+import { useState } from 'react';
+import type { TabValue } from '@/components/prompt-display';
 
 export default function Home() {
+  const [activeTab, setActiveTab] = useState<TabValue>("business");
+  
   const webPrompts = [
     "Build a professional SaaS landing page using Next.js + Tailwind CSS with a hero section, features grid, 3 pricing tiers, testimonial carousel, and a responsive contact form.",
     "Develop an AI Agent Marketplace web app where users can browse, search, and purchase AI agents. Include profile pages, categories, live demo option, and Stripe payment integration.",
@@ -52,18 +57,38 @@ export default function Home() {
     "Build a recipe sharing site with categories, step-by-step instructions, ingredient images, and AI recipe suggestions.",
     "Create a travel planning site with trip itineraries, hotel booking integration, maps, and weather forecasts.",
     "Develop a real estate site with property listings, filters (price, location, size), map view, and agent contact forms.",
-    "Build a virtual interior design website where users drag & drop furniture into rooms, save designs, and share images.",
+    "Build a virtual interior design website where users can drag & drop furniture into rooms, save designs, and share images.",
     "Create a fashion e-commerce site where users can upload a photo and virtually try on clothes using AR.",
     "Develop a speed test site with download/upload latency tests, history logs, and responsive graphs.",
     "Build a charity donation website with cause categories, fundraising progress bars, secure payments, and volunteer sign-ups."
   ];
-
+  
+  const navItems: PillNavItem[] = [
+    { label: 'Business', value: 'business' },
+    { label: 'Image', value: 'image' },
+    { label: 'E-Commerce', value: 'ecommerce' },
+    { label: 'Education', value: 'education' },
+    { label: 'Health', value: 'health' },
+    { label: 'Entertainment', value: 'entertainment' },
+    { label: 'Social', value: 'social' },
+    { label: 'Innovative', value: 'innovative' },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-grow container mx-auto px-4 py-8">
+      <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4">
+        <PillNav
+            items={navItems}
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            baseColor="#000"
+            pillColor="#fff"
+            hoveredPillTextColor="#060010"
+        />
+      </header>
+      <main className="flex-grow container mx-auto px-4 py-8 mt-24">
         <PromptDisplay
+          activeTab={activeTab}
           businessPrompts={webPrompts}
           imagePrompts={imagePrompts}
           ecommercePrompts={eCommerceAndFinancePrompts}
