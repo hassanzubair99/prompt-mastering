@@ -4,8 +4,6 @@ import { useState, useEffect } from "react";
 import {
   Tabs,
   TabsContent,
-  TabsList,
-  TabsTrigger,
 } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,7 +13,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { PromptCard } from "./prompt-card";
-import { Lightbulb, Image as ImageIcon, Shuffle, ShoppingCart, BookOpen, HeartPulse, Gamepad2, Users, Sparkles } from "lucide-react";
+import { AnimatedTabs } from "./animated-tabs";
+import { Shuffle } from "lucide-react";
 
 interface PromptDisplayProps {
   businessPrompts: string[];
@@ -28,7 +27,7 @@ interface PromptDisplayProps {
   innovativePrompts: string[];
 }
 
-type TabValue = "business" | "image" | "ecommerce" | "education" | "health" | "entertainment" | "social" | "innovative";
+export type TabValue = "business" | "image" | "ecommerce" | "education" | "health" | "entertainment" | "social" | "innovative";
 
 export function PromptDisplay({ 
   businessPrompts, 
@@ -91,16 +90,10 @@ export function PromptDisplay({
     <>
       <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as TabValue)} className="w-full">
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8">
-            <TabsList className="grid w-full sm:w-auto grid-cols-2 sm:grid-cols-4 lg:grid-cols-8">
-              <TabsTrigger value="business"><Lightbulb className="mr-2 h-4 w-4" /> Business</TabsTrigger>
-              <TabsTrigger value="image"><ImageIcon className="mr-2 h-4 w-4" /> Image</TabsTrigger>
-              <TabsTrigger value="ecommerce"><ShoppingCart className="mr-2 h-4 w-4" /> E-Commerce</TabsTrigger>
-              <TabsTrigger value="education"><BookOpen className="mr-2 h-4 w-4" /> Education</TabsTrigger>
-              <TabsTrigger value="health"><HeartPulse className="mr-2 h-4 w-4" /> Health</TabsTrigger>
-              <TabsTrigger value="entertainment"><Gamepad2 className="mr-2 h-4 w-4" /> Entertainment</TabsTrigger>
-              <TabsTrigger value="social"><Users className="mr-2 h-4 w-4" /> Social</TabsTrigger>
-              <TabsTrigger value="innovative"><Sparkles className="mr-2 h-4 w-4" /> Innovative</TabsTrigger>
-            </TabsList>
+            <AnimatedTabs 
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+            />
             <div className="flex items-center gap-2 w-full sm:w-auto">
                 <Button variant="outline" onClick={handleRandomPrompt} className="w-full sm:w-auto">
                     <Shuffle className="mr-2 h-4 w-4" /> Random
